@@ -183,7 +183,7 @@ const contacts = [
         ))}
       </div>
       <div class="contact__form-card">
-        <form action={contact.formUrl} method="POST" class="contact__form grid">
+        <form action={contact.formUrl} method="POST" class="contact__form grid" id="contact-form">
           <div class="contact__inputs grid">
             <div class="contact__content">
               <label for="email" class="contact__label">Email</label>
@@ -201,6 +201,46 @@ const contacts = [
       </div>
     </div>
   </section>
+
+  <dialog class="popup" id="contact-popup" aria-labelledby="popup-title" aria-describedby="popup-text"
+    data-success-title={contact.successTitle} data-success-message={contact.successMessage}
+    data-error-title={contact.errorTitle} data-error-message={contact.errorMessage}>
+    <Icon name="check-circle" class="popup__icon popup__icon--success" />
+    <Icon name="times-circle" class="popup__icon popup__icon--error" />
+    <h2 class="popup__title" id="popup-title"></h2>
+    <p class="popup__text" id="popup-text"></p>
+    <form method="dialog"><button class="button popup__button">OK</button></form>
+  </dialog>
+
+  <script>
+    // Send the contact form in the background and show the result in a popup
+    const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+    const popup = document.querySelector<HTMLDialogElement>('#contact-popup')!;
+    const showPopup = (ok: boolean) => {
+      const kind = ok ? 'success' : 'error';
+      popup.dataset.state = kind;
+      popup.querySelector('.popup__title')!.textContent = popup.dataset[`${kind}Title`]!;
+      popup.querySelector('.popup__text')!.textContent = popup.dataset[`${kind}Message`]!;
+      popup.showModal();
+    };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button')!;
+      button.disabled = true;
+      let ok = false;
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        ok = response.ok;
+      } catch {
+        ok = false;
+      }
+      button.disabled = false;
+      if (ok) form.reset();
+      showPopup(ok);
+    });
+    // Clicking the dimmed area outside the popup closes it
+    popup.addEventListener('click', (event) => { if (event.target === popup) popup.close(); });
+  </script>
 
   <script>
     const el = document.querySelector<HTMLElement>('.typing')!;

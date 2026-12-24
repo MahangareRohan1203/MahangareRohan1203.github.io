@@ -1015,6 +1015,17 @@ button.nav__toggle{ padding:.75rem; margin-right:-.75rem; }
 .contact__subtitle a:hover{ color:var(--first-color); text-decoration:underline; }
 .contact__subtitle{ overflow-wrap:anywhere; }
 .footer__copy{ color:#fff; }
+.contact__form .button:disabled{ opacity:.6; cursor:progress; }
+.popup{ margin:auto; border:0; border-radius:1rem; padding:2rem 1.5rem 1.5rem; width:min(22rem, calc(100% - 2rem)); text-align:center; background:var(--container-color); color:var(--text-color); box-shadow:0 12px 40px rgba(0,0,0,.25); }
+.popup::backdrop{ background:rgba(20,16,40,.55); }
+.popup[open]{ animation:popup-in .2s ease-out; }
+@keyframes popup-in{ from{ opacity:0; transform:translateY(12px) scale(.96); } }
+.popup__icon{ display:none; width:3.5rem; height:3.5rem; margin-bottom:.5rem; }
+.popup[data-state="success"] .popup__icon--success{ display:inline-block; color:#15803d; }
+.popup[data-state="error"] .popup__icon--error{ display:inline-block; color:#c62828; }
+.popup__title{ font-size:var(--h2-font-size); margin-bottom:.5rem; }
+.popup__text{ line-height:1.6; }
+.popup__button{ border:0; cursor:pointer; font-family:var(--body-font); font-size:var(--normal-font-size); padding:.75rem 2.5rem; margin-top:1.25rem; }
 .footer__link, .footer__social{ display:inline-block; padding-block:.2rem; }
 .case{ max-width:768px; }
 .case h1{ font-size:var(--big-font-size); }

@@ -45,7 +45,7 @@ const schema = z.strictObject({
       }).optional(),
     })),
   }),
-  contact: z.strictObject({ ...titled, formUrl: z.url(), button: text }),
+  contact: z.strictObject({ ...titled, formUrl: z.url(), button: text, successTitle: text, successMessage: text, errorTitle: text, errorMessage: text }),
 });
 
 const parsed = schema.safeParse(raw);

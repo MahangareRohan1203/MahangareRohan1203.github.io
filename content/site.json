@@ -268,6 +268,10 @@
     "title": "Contact Me",
     "subtitle": "Get in touch",
     "formUrl": "https://formspree.io/f/moqzzvna",
-    "button": "Send Message"
+    "button": "Send Message",
+    "successTitle": "Message sent",
+    "successMessage": "Thank you for reaching out. I will get back to you soon.",
+    "errorTitle": "Message not sent",
+    "errorMessage": "Something went wrong. Please try again, or email me directly."
   }
 }

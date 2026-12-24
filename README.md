@@ -38,6 +38,7 @@ Only the `content` folder needs to change. No code changes are required.
 - **Skills, jobs and projects:** copy an existing block in its list and edit it. Remove a block to hide it.
 - **Skill without a logo:** leave out `image` and use `"icon": "cloud"`. Icon names are listed on [Unicons](https://iconscout.com/unicons/free-line-icons), without the `uil-` prefix.
 - **Bold text:** write `**word**` in descriptions, bullet points and About paragraphs.
+- **Contact form messages:** the popup text shown after sending is in the `contact` block.
 - **Case study page:** add a `caseStudy` block to a project, as StreamSphere does.
 
 If the JSON has a mistake, such as a misspelled field or a missing image, the build stops and names the field. The live site stays on the last good version.
