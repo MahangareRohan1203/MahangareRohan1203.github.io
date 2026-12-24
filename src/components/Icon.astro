@@ -1,0 +1,6 @@
+---
+import { iconSvg } from '../content';
+interface Props { name: string; class?: string }
+const { name, class: cls = '' } = Astro.props;
+---
+<svg class={`uil ${cls}`} viewBox="0 0 24 24" aria-hidden="true" set:html={iconSvg(name)} />

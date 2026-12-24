@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mahangarerohan1203.github.io/sitemap-index.xml

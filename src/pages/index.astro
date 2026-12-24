@@ -1,0 +1,221 @@
+---
+import Icon from '../components/Icon.astro';
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { content, img, rich } from '../content';
+
+const { site, resumeUrl, person, home, about, experience, skills, projects, contact } = content;
+const photo = await getImage({ src: img(home.photo), width: Math.min(640, img(home.photo).width), format: 'webp', quality: 90 });
+// photoZoom 1 fills the shape; smaller values zoom out
+const photoW = 200 * home.photoZoom;
+const photoH = (photoW * img(home.photo).height) / img(home.photo).width;
+const blob = 'M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z';
+const contacts = [
+  { icon: 'envelope', title: 'Email', text: person.email, url: `mailto:${person.email}` },
+  { icon: 'phone', title: 'Call Me', text: person.phone, url: `tel:${person.phone.replace(/\s/g, '')}` },
+  { icon: 'map-marker', title: 'Location', text: person.location },
+  { icon: 'linkedin', title: 'LinkedIn', text: person.name, url: person.linkedin },
+  { icon: 'github', title: 'GitHub', text: person.github.split('/').pop()!, url: person.github },
+];
+---
+<Base title={site.title} description={site.description}>
+  <section class="home section" id="home">
+    <div class="home__container container grid">
+      <div class="home__content grid">
+        <div class="home__social">
+          <a href={person.linkedin} class="home__social-icon" aria-label="LinkedIn"><Icon name="linkedin-alt" /></a>
+          <a href={person.github} class="home__social-icon" aria-label="GitHub"><Icon name="github-alt" /></a>
+        </div>
+        <div class="home__img">
+          <svg class="home__blob" viewBox="0 0 200 187" role="img" aria-label={person.name}>
+            <mask id="mask0" mask-type="alpha"><path d={blob}></path></mask>
+            <g mask="url(#mask0)">
+              <path d={blob}></path>
+              <image x={(200 - photoW) / 2 + Math.max(0, 1 - home.photoZoom) * 7} y={home.photoTop} width={photoW} height={photoH} href={photo.src}></image>
+            </g>
+          </svg>
+        </div>
+        <div class="home__data">
+          <h1 class="home__title">{home.title}</h1>
+          <p class="home__subtitle">
+            <span class="visually-hidden">{home.typedStrings.join('. ')}</span>
+            <span class="typing" aria-hidden="true" data-strings={JSON.stringify(home.typedStrings)}>{home.typedStrings[0]}</span>
+          </p>
+          <p class="home_description" set:html={rich(home.description)} />
+          <p class="home__location"><Icon name="map-marker" />{person.location}</p>
+          <a class="button button--flex" href={resumeUrl} target="_blank" rel="noopener">
+            {home.resumeButton} <Icon name="download-alt" class="button__icon" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <h2 class="section__title">{about.title}</h2>
+    <span class="section__subtitle">{about.subtitle}</span>
+    <div class="about__container container grid">
+      <Image src={img(about.image)} alt={about.imageAlt} width={700} class="about__img" />
+      <div class="about__data">
+        <div class="about_description">{about.paragraphs.map((p) => <p set:html={rich(p)} />)}</div>
+        <div class="about__info">
+          {about.stats.map((s) => (
+            <div class="about__box">
+              <Icon name={s.icon} class="about__icon" />
+              <span class="about__info-title">{s.value}</span>
+              <span class="about__info-name">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="qualification section" id="experience">
+    <h2 class="section__title">{experience.title}</h2>
+    <span class="section__subtitle">{experience.subtitle}</span>
+    <div class="qualification__container container grid">
+      <div class="qualification__content">
+        <h3 class="qualification__header"><Icon name="briefcase-alt" /> {experience.jobsHeading}</h3>
+        <div class="qualification__list">
+          {experience.jobs.map((j) => (
+            <div class="qualification__item">
+              <div class="qualification__item-flex">
+                <div class="qualification__logo-wrapper">
+                  {j.logo ? <Image src={img(j.logo)} alt="" width={88} class="qualification__logo-img" /> : <span class="qualification__logo-fallback" style="display:flex">{j.company[0]}</span>}
+                </div>
+                <div>
+                  <h4 class="qualification__title">{j.title}</h4>
+                  <span class="qualification__subtitle"><a href={j.url} class="qualification__subtitle-link">{j.company}</a></span>
+                  <div class="qualification__calendar"><Icon name="calendar-alt" /> {j.dates}</div>
+                  {j.work.map((w) => (
+                    <div class="qualification__work">
+                      {w.heading && <p class="qualification__work-title"><b>{w.heading}</b></p>}
+                      <ul>{w.points.map((p) => <li set:html={rich(p)} />)}</ul>
+                      {w.tech && <p class="qualification__tech"><b>Tech:</b> {w.tech}</p>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="qualification__content">
+        <h3 class="qualification__header"><Icon name="graduation-cap" /> {experience.educationHeading}</h3>
+        <div class="qualification__list">
+          {experience.education.map((e) => (
+            <div class="qualification__item">
+              <div class="qualification__item-flex">
+                <div class="qualification__logo-wrapper">
+                  {e.logo ? <Image src={img(e.logo)} alt="" width={88} class="qualification__logo-img" /> : <span class="qualification__logo-fallback" style="display:flex">{e.place[0]}</span>}
+                </div>
+                <div>
+                  <h4 class="qualification__title">{e.title}</h4>
+                  <span class="qualification__subtitle"><a href={e.url} class="qualification__subtitle-link">{e.place}</a></span>
+                  <div class="qualification__calendar"><Icon name="calendar-alt" /> {e.dates}</div>
+                  {e.note && <span class="qualification__subtitle">{e.note}</span>}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills section" id="skills">
+    <h2 class="section__title">{skills.title}</h2>
+    <span class="section__subtitle">{skills.subtitle}</span>
+    <div class="container">
+      {skills.groups.map((g) => (
+        <h3 class="skills__subtitle-category">{g.name}</h3>
+        <div class="skills__group">
+          {g.items.map((s) => (
+            <div class="skills-card">
+              {s.image
+                ? <Image class="skills-card-img" src={img(s.image)} alt="" width={100} />
+                : <Icon name={s.icon ?? 'brackets-curly'} class="skills-card-icon" />}
+              <h4 class="skills-card-name">{s.name}</h4>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <h2 class="section__title">{projects.title}</h2>
+    <span class="section__subtitle">{projects.subtitle}</span>
+    <div class="projects__grid container">
+      {projects.items.map((p) => (
+        <article class="project-card">
+          {p.image
+            ? <Image src={img(p.image)} alt="" width={760} />
+            : <div class="project-card__fallback"><Icon name={p.icon ?? 'brackets-curly'} /></div>}
+          <div class="project__data">
+            <h3 class="project-title">{p.title}</h3>
+            <p class="project-description" set:html={rich(p.description)} />
+            <p class="project-tech-stack"><b>Tech Stack:</b> {p.techStack}</p>
+            <div class="project__buttons">
+              {p.caseStudy && <a class="button" href={`/projects/${p.caseStudy.slug}/`} aria-label={`${p.title} case study`}>Case study</a>}
+              {p.links.map((l) => <a class:list={['button', { 'button--ghost': p.caseStudy }]} href={l.url} target="_blank" rel="noopener" aria-label={`${p.title}: ${l.label}`}>{l.label}</a>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="contact section" id="contact">
+    <h2 class="section__title">{contact.title}</h2>
+    <span class="section__subtitle">{contact.subtitle}</span>
+    <div class="contact__container container grid">
+      <div>
+        {contacts.map((c) => (
+          <div class="contact__information">
+            <Icon name={c.icon} class="contact__icon" />
+            <div>
+              <h3 class="contact__title">{c.title}</h3>
+              <span class="contact__subtitle">{c.url ? <a href={c.url}>{c.text}</a> : c.text}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="contact__form-card">
+        <form action={contact.formUrl} method="POST" class="contact__form grid">
+          <div class="contact__inputs grid">
+            <div class="contact__content">
+              <label for="email" class="contact__label">Email</label>
+              <input type="email" id="email" class="contact__input" name="email" autocomplete="email" required />
+            </div>
+            <div class="contact__content">
+              <label for="message" class="contact__label">Message</label>
+              <textarea id="message" rows="7" class="contact__input" name="message" required></textarea>
+            </div>
+          </div>
+          <div>
+            <button type="submit" class="button button--flex">{contact.button} <Icon name="message" class="button__icon" /></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const el = document.querySelector<HTMLElement>('.typing')!;
+    const strings: string[] = JSON.parse(el.dataset.strings!);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let i = 0, n = strings[0].length, deleting = true;
+      const tick = () => {
+        n += deleting ? -1 : 1;
+        el.textContent = strings[i].slice(0, n);
+        let wait = deleting ? 45 : 90;
+        if (deleting && n === 0) { deleting = false; i = (i + 1) % strings.length; wait = 300; }
+        else if (!deleting && n === strings[i].length) { deleting = true; wait = 1800; }
+        setTimeout(tick, wait);
+      };
+      setTimeout(tick, 1800);
+    }
+  </script>
+</Base>

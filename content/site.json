@@ -1,0 +1,273 @@
+{
+  "site": {
+    "title": "Rohan Mahangare | Java Backend Engineer",
+    "description": "Java Backend Engineer in Bangalore with 3+ years of experience, building Spring Boot and Kafka microservices for payments and industrial IoT. See projects and resume.",
+    "logo": "Rohan"
+  },
+  "resumeUrl": "https://drive.google.com/file/d/1f434RgatDd1isJLTYSi-N38m_qSviqPO/view?usp=sharing",
+  "person": {
+    "name": "Rohan Mahangare",
+    "role": "Java Backend Engineer",
+    "company": "Volane International",
+    "city": "Bangalore",
+    "email": "mahangarerohan@gmail.com",
+    "phone": "+91 81048 64938",
+    "location": "Bangalore. Open to Pune, Mumbai, hybrid or remote.",
+    "linkedin": "https://www.linkedin.com/in/mahangarerohan1203/",
+    "github": "https://github.com/MahangareRohan1203"
+  },
+  "navigation": [
+    { "label": "Home", "section": "home", "icon": "estate" },
+    { "label": "About", "section": "about", "icon": "user" },
+    { "label": "Experience", "section": "experience", "icon": "briefcase-alt" },
+    { "label": "Skills", "section": "skills", "icon": "file-alt" },
+    { "label": "Projects", "section": "projects", "icon": "apps" },
+    { "label": "Contact", "section": "contact", "icon": "message" }
+  ],
+  "home": {
+    "title": "Hi, I'm Rohan",
+    "typedStrings": [
+      "A Java Backend Engineer",
+      "A Spring Boot Developer",
+      "A Microservices Developer"
+    ],
+    "description": "Java Backend Engineer with **3+ years of experience**. I build Spring Boot and Kafka microservices for payments and industrial IoT.",
+    "photo": "rohan.png",
+    "photoZoom": 0.72,
+    "photoTop": 6,
+    "resumeButton": "My Resume"
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "My introduction",
+    "image": "about.svg",
+    "imageAlt": "Code editor showing a Spring Boot payment controller",
+    "paragraphs": [
+      "I came to **Software Engineering** from a **Mathematics** degree, trained at Masai School and mentored students there. At EcoAxis I worked on systems that turn raw plant data into live dashboards and reports.",
+      "At Volane I have worked on both a Struts 2 **fleet payment management system** and a new **Java 25 microservices platform** that we are building from scratch. I am looking for a backend role at a product company, where I can own services from design to production."
+    ],
+    "stats": [
+      { "icon": "award", "value": "3+", "label": "Years of experience" },
+      { "icon": "server", "value": "6+", "label": "Microservices built" },
+      { "icon": "exchange", "value": "100K+", "label": "Messages a day" }
+    ]
+  },
+  "experience": {
+    "title": "Experience",
+    "subtitle": "My professional journey",
+    "jobsHeading": "Work",
+    "educationHeading": "Education",
+    "jobs": [
+      {
+        "title": "Java Full Stack Developer",
+        "company": "Volane International",
+        "url": "https://volane.com",
+        "logo": "companies/volane_logo.avif",
+        "dates": "Jun 2026 - Present",
+        "work": [
+          {
+            "heading": "Microservices platform (current)",
+            "points": [
+              "Building a new platform from scratch as one of 2-3 engineers, and have built 6+ Spring Boot microservices on Java 25.",
+              "Use Kafka for messaging between services.",
+              "Work with Oracle and PostgreSQL as data stores, and run services in Docker and on AWS.",
+              "Use OpenTelemetry and Grafana to follow requests and service health."
+            ],
+            "tech": "Java 25 | Spring Boot | Kafka | Moleculer Java | Oracle | PostgreSQL | Docker | AWS | OpenTelemetry | Grafana"
+          },
+          {
+            "heading": "Fleet payment management system",
+            "points": ["Built features and resolved application issues in an established codebase."],
+            "tech": "Java | Struts 2 | Oracle"
+          }
+        ]
+      },
+      {
+        "title": "Junior Software Engineer",
+        "company": "EcoAxis (A.T.E. Enterprises)",
+        "url": "https://www.ategroup.com",
+        "logo": "companies/ate_logo.png",
+        "dates": "May 2024 - May 2026",
+        "work": [
+          {
+            "points": [
+              "Worked on Kafka pipelines that process 100K+ messages a day from 500+ machines through industrial IoT gateways, feeding live dashboards for plant teams.",
+              "Built and optimized Spring Boot REST APIs for reporting platforms used in plastics manufacturing plants.",
+              "Automated reporting with Pentaho, cutting report turnaround time by 20%.",
+              "Designed a versioned data model and migrated 100K+ historical records from the legacy system to it.",
+              "Made critical workflows about 2x faster by replacing repeated list scans with set lookups."
+            ],
+            "tech": "Java 17 | Spring Boot | Kafka | MySQL | PostgreSQL | HBase | Pentaho | Linux"
+          }
+        ]
+      },
+      {
+        "title": "Mentor",
+        "company": "Masai School",
+        "url": "https://www.masaischool.com",
+        "logo": "companies/masai_logo.png",
+        "dates": "Oct 2023 - Apr 2024",
+        "work": [{ "points": ["Mentored students at Masai School."] }]
+      }
+    ],
+    "education": [
+      {
+        "title": "Full Stack Web Development",
+        "place": "Masai School, Bengaluru",
+        "url": "https://www.masaischool.com",
+        "logo": "companies/masai_logo.png",
+        "dates": "Certificate, Sep 2023"
+      },
+      {
+        "title": "B.Sc Mathematics",
+        "place": "K.L.E. College, Kalamboli (University of Mumbai)",
+        "url": "https://mu.ac.in",
+        "logo": "companies/mumbai_university_logo.png",
+        "dates": "Jul 2019 - Mar 2022",
+        "note": "CGPI: 9.32"
+      }
+    ]
+  },
+  "skills": {
+    "title": "Skills & Expertise",
+    "subtitle": "The tools I work with",
+    "groups": [
+      {
+        "name": "Backend",
+        "items": [
+          { "name": "Java", "image": "skills/java.png" },
+          { "name": "Spring Boot", "image": "skills/spring-boot.png" },
+          { "name": "Spring Security", "image": "skills/spring-security.webp" },
+          { "name": "Hibernate / JPA", "image": "skills/hibernate.png" },
+          { "name": "Microservices", "image": "skills/microservices.png" },
+          { "name": "REST API", "image": "skills/rest-api.png" },
+          { "name": "JUnit 5", "image": "skills/junit.png" },
+          { "name": "Mockito", "image": "skills/mockito.jpg" }
+        ]
+      },
+      {
+        "name": "Data & Messaging",
+        "items": [
+          { "name": "Kafka", "image": "skills/kafka.png" },
+          { "name": "PostgreSQL", "image": "skills/postgresql.svg" },
+          { "name": "Oracle DB", "icon": "database" },
+          { "name": "MySQL", "image": "skills/mysql.png" },
+          { "name": "Redis", "image": "skills/redis.svg" },
+          { "name": "MongoDB", "image": "skills/mongodb.svg" },
+          { "name": "HBase", "image": "skills/apachehbase.svg" },
+          { "name": "SQL", "image": "skills/sql.png" }
+        ]
+      },
+      {
+        "name": "Cloud, DevOps & Observability",
+        "items": [
+          { "name": "AWS EC2", "icon": "cloud" },
+          { "name": "Docker", "image": "skills/docker.png" },
+          { "name": "CI/CD", "icon": "sync" },
+          { "name": "Grafana", "image": "skills/grafana.svg" },
+          { "name": "OpenTelemetry", "image": "skills/opentelemetry.svg" },
+          { "name": "Linux", "image": "skills/linux.png" },
+          { "name": "Git", "image": "skills/git.png" },
+          { "name": "Maven", "image": "skills/maven.png" }
+        ]
+      },
+      {
+        "name": "AI & More",
+        "items": [
+          { "name": "Spring AI", "image": "skills/spring-ai.png" },
+          { "name": "RAG", "icon": "robot" },
+          { "name": "Python", "image": "skills/python.png" },
+          { "name": "React.js", "image": "skills/react.png" }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "title": "My Projects",
+    "subtitle": "Things I have built",
+    "items": [
+      {
+        "title": "StreamSphere",
+        "image": "projects/streamsphere-hero.png",
+        "description": "Video streaming backend. Uploads trigger a Kafka event that transcodes each video to 1080p, 720p and 480p, and playback supports seeking through HTTP range requests.",
+        "techStack": "Java 17 | Spring Boot | Spring Cloud Gateway | Kafka | Redis | PostgreSQL | MinIO | Docker",
+        "links": [
+          { "label": "GitHub", "url": "https://github.com/MahangareRohan1203/streamsphere" },
+          { "label": "Video", "url": "https://drive.google.com/drive/folders/1_tH1wN5v6ublnhkgzmkQoKlLSJ6L-JRK?usp=drive_link" }
+        ],
+        "caseStudy": {
+          "slug": "streamsphere",
+          "intro": "A video streaming backend built with Spring Boot microservices. A personal project, started in March 2026.",
+          "sections": [
+            {
+              "heading": "The problem",
+              "text": "Transcoding a video can take far longer than a web request should. The upload has to return quickly, the conversion has to happen in the background, and playback has to start and seek without loading the whole file. Access also depends on who is watching: only admins upload, and some videos need a paid tier."
+            },
+            {
+              "heading": "Architecture",
+              "image": "projects/streamsphere-architecture.svg",
+              "imageAlt": "The React client calls the API gateway, which routes to the auth, user and video services. Auth calls the user service and keeps sessions in Redis. User and video data is in PostgreSQL. The video service stores files in MinIO, and publishes to and consumes from Kafka.",
+              "caption": "Services find each other through Eureka and send traces to Zipkin. The full stack runs with Docker Compose."
+            },
+            {
+              "heading": "How it works",
+              "items": [
+                { "title": "Upload and transcoding", "text": "The video service streams the file to MinIO, saves its metadata in PostgreSQL and publishes an event to Kafka keyed by video ID. A consumer picks up the event, runs FFmpeg to produce 1080p, 720p and 480p versions, and moves the video from uploaded to processing to completed or failed." },
+                { "title": "Playback", "text": "The stream endpoint reads the HTTP Range header, fetches only those bytes from MinIO and returns 206 Partial Content. Data is copied through a small buffer, so memory use does not grow with file size." },
+                { "title": "Sessions", "text": "Access tokens are short-lived JWTs. Refresh tokens are stored in Redis with a seven-day expiry and replaced on every use, so a used token stops working. Logout deletes the token." },
+                { "title": "Failure handling", "text": "Each gateway route has a Resilience4j circuit breaker with a five-second time limit and a fallback response, so one failing service does not tie up the others. The gateway also adds a correlation ID to every request it forwards, to help trace it through the logs." }
+              ]
+            },
+            {
+              "heading": "Decisions and trade-offs",
+              "items": [
+                { "title": "Validate the JWT once, at the gateway", "text": "Services receive the user and role as headers and stay simple. The cost is that they must trust the gateway, so they should never be reachable directly." },
+                { "title": "Keep refresh tokens in Redis", "text": "Tokens can be revoked and expire on their own. The cost is that refreshing a session now depends on Redis being up." },
+                { "title": "Run the transcoding consumer inside the video service", "text": "One less service to deploy. The cost is that FFmpeg competes with playback for CPU, and the two cannot scale separately." }
+              ]
+            },
+            {
+              "heading": "What I would do next",
+              "points": [
+                "Move transcoding to its own worker service.",
+                "Add retries and a dead-letter topic, so a failed transcode can be replayed.",
+                "Detect reuse of an old refresh token and end that user's sessions.",
+                "Load test playback and publish the results."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "title": "AI Support Triage Agent",
+        "icon": "robot",
+        "description": "RAG agent that answers or escalates support tickets for three products, built for the HackerRank Orchestrate challenge. Errors and unsafe replies go to a human.",
+        "techStack": "Python | FAISS | Sentence Transformers | Ollama | Pydantic | asyncio",
+        "links": [{ "label": "GitHub", "url": "https://github.com/MahangareRohan1203/Multi-Domain-Support-Triage-Challenge" }]
+      },
+      {
+        "title": "Veggie Market",
+        "image": "projects/VeggieMarket.png",
+        "description": "REST API and frontend for selling vegetables online, with JWT login and separate user and admin roles. Built by a team of three at Masai School.",
+        "techStack": "Java | Spring Boot | Spring Data JPA | Hibernate | MySQL",
+        "links": [{ "label": "GitHub", "url": "https://github.com/MahangareRohan1203/malicious-liquid-1505" }]
+      },
+      {
+        "title": "Crime Information Management System",
+        "image": "projects/CrimeInfo.png",
+        "description": "Application for keeping crime and criminal records together in one database.",
+        "techStack": "Java | JDBC | MySQL",
+        "links": [
+          { "label": "GitHub", "url": "https://github.com/MahangareRohan1203/puny-leather-5605" },
+          { "label": "Video", "url": "https://drive.google.com/drive/folders/1TwH_HC35iOmNbGDVx_hDW-0mT_TBDUTM" }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact Me",
+    "subtitle": "Get in touch",
+    "formUrl": "https://formspree.io/f/moqzzvna",
+    "button": "Send Message"
+  }
+}
