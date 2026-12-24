@@ -1,0 +1,112 @@
+---
+import Icon from '../components/Icon.astro';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '../styles/main.css';
+import font400 from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import font500 from '@fontsource/poppins/files/poppins-latin-500-normal.woff2?url';
+import font600 from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';
+import { content } from '../content';
+
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+const { site, person, navigation, resumeUrl } = content;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  jobTitle: person.role,
+  url: Astro.site?.href,
+  email: `mailto:${person.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: person.city, addressCountry: 'IN' },
+  worksFor: { '@type': 'Organization', name: person.company },
+  sameAs: [person.github, person.linkedin],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {[font400, font500, font600].map((f) => <link rel="preload" as="font" type="font/woff2" href={f} crossorigin />)}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${person.name}, ${person.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+    <noscript><style is:inline>@media (max-width: 767px) { .nav__menu { position: static !important; visibility: visible !important; } .header { position: static !important; } .nav { height: auto !important; } .nav__btns, .nav__close { display: none; } }</style></noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header" id="header">
+      <nav class="nav container" aria-label="Main">
+        <a href="/" class="nav__logo">{site.logo}</a>
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list grid">
+            {navigation.map((n) => (
+              <li><a href={`/#${n.section}`} class="nav__link"><Icon name={n.icon} class="nav__icon" />{n.label}</a></li>
+            ))}
+            <li><a href={resumeUrl} target="_blank" rel="noopener" class="nav__link"><Icon name="download-alt" class="nav__icon" />Resume</a></li>
+          </ul>
+          <button type="button" class="nav__close" id="nav-close" aria-label="Close menu"><Icon name="times" /></button>
+        </div>
+        <div class="nav__btns">
+          <button type="button" class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><Icon name="apps" /></button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main" id="main"><slot /></main>
+
+    <footer class="footer">
+      <div class="footer__bg">
+        <div class="footer__container container grid">
+          <div>
+            <p class="footer__title"><b>{site.logo}</b></p>
+            <span class="footer__subtitle">{person.role}</span>
+          </div>
+          <ul class="footer__links">
+            {navigation.filter((n) => n.section !== 'home').map((n) => <li><a href={`/#${n.section}`} class="footer__link">{n.label}</a></li>)}
+          </ul>
+          <div class="footer__socials">
+            <a href={person.linkedin} class="footer__social" aria-label="LinkedIn"><Icon name="linkedin-alt" /></a>
+            <a href={person.github} class="footer__social" aria-label="GitHub"><Icon name="github-alt" /></a>
+          </div>
+        </div>
+        <p class="footer__copy">© {new Date().getFullYear()} {person.name}. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const menu = document.getElementById('nav-menu')!;
+      const toggle = document.getElementById('nav-toggle')!;
+      const close = document.getElementById('nav-close')!;
+      const setMenu = (open: boolean) => {
+        menu.classList.toggle('show-menu', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+      toggle.addEventListener('click', () => { setMenu(true); close.focus(); });
+      close.addEventListener('click', () => { setMenu(false); toggle.focus(); });
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('show-menu')) { setMenu(false); toggle.focus(); }
+      });
+    </script>
+  </body>
+</html>

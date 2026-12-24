@@ -1,0 +1,34 @@
+---
+import Icon from '../../components/Icon.astro';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { content, img, rich } from '../../content';
+
+export const getStaticPaths = () =>
+  content.projects.items.flatMap((project) =>
+    project.caseStudy ? [{ params: { slug: project.caseStudy.slug }, props: { project, study: project.caseStudy } }] : []);
+const { project, study } = Astro.props;
+---
+<Base title={`${project.title} case study | ${content.person.name}`} description={project.description.replaceAll('**', '')}>
+  <article class="case section container">
+    <a class="case__back" href="/#projects"><Icon name="arrow-left" /> {content.projects.title}</a>
+    <h1>{project.title}</h1>
+    <p set:html={rich(study.intro)} />
+    <p class="project-tech-stack"><b>Tech Stack:</b> {project.techStack}</p>
+    <div class="project__buttons">{project.links.map((l) => <a class="button" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</div>
+    {study.sections.map((s) => (
+      <section>
+        <h2>{s.heading}</h2>
+        {s.text && <p set:html={rich(s.text)} />}
+        {s.image && (
+          <figure>
+            <div class="case__diagram" tabindex="0" role="region" aria-label={`${s.heading} image, scrollable`}><Image src={img(s.image)} alt={s.imageAlt ?? ''} /></div>
+            {s.caption && <figcaption>{s.caption}</figcaption>}
+          </figure>
+        )}
+        {s.items?.map((i) => <Fragment><h3>{i.title}</h3><p set:html={rich(i.text)} /></Fragment>)}
+        {s.points && <ul>{s.points.map((p) => <li set:html={rich(p)} />)}</ul>}
+      </section>
+    ))}
+  </article>
+</Base>
